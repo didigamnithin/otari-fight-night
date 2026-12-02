@@ -1,0 +1,193 @@
+{
+  "schema_version": 2,
+  "request_timing": "includes_failed_requests",
+  "generated_at": "2026-12-02T08:13:01+00:00",
+  "dataset": {
+    "seed": 12345,
+    "preset": "medium",
+    "rows": 50,
+    "messy_rows": 58,
+    "sha256": "4dfac1d1a095"
+  },
+  "machine": {
+    "os": "macOS 27.2.1",
+    "arch": "arm64",
+    "python": "3.12.13",
+    "cpu": "Apple M4",
+    "ram_gb": 16,
+    "gpu": "Apple M4",
+    "gpu_note": "unified memory"
+  },
+  "gateway": {
+    "otari_url": "http://localhost:8000",
+    "otari_version": "0.54.0",
+    "ollama_version": "0.40.19",
+    "ollama_url_from_docker": "http://192.168.5.2:11434",
+    "integrity": {
+      "referee": {
+        "code_sha256": "f8ffb651e804",
+        "git": "c90c3df",
+        "files": [
+          "corrupt.py",
+          "grade.py",
+          "pipeline.py",
+          "referee.py",
+          "team.py",
+          "card.py",
+          "otari.py",
+          "integrity.py"
+        ]
+      },
+      "model_digests": {
+        "qwen2.5:3b": "357c53fb659c"
+      },
+      "prompt_bytes": {
+        "team": 1568,
+        "stock": 1746
+      },
+      "prompt_leaks": {
+        "team": [],
+        "stock": []
+      }
+    }
+  },
+  "stock": {
+    "name": "stock",
+    "file": "teams/stock.yml",
+    "sha256": "13571dac3037",
+    "models": [
+      "qwen2.5:3b"
+    ],
+    "repair_pct": 18.5,
+    "problems": 81,
+    "fixed": 40,
+    "broken": 25,
+    "accuracy_pct": 75.1,
+    "per_column_repair_pct": {
+      "date": 65.0,
+      "vendor": 17.6,
+      "amount": 84.6,
+      "category": 42.9,
+      "note": 33.3
+    },
+    "dup_kept": 0,
+    "dropped": 0,
+    "junk_kept": 3,
+    "rows_out": 53,
+    "seconds": 180.3,
+    "requests": 12,
+    "unparsed_rows": 10,
+    "failed_requests": 0,
+    "refused_drops": 42,
+    "weights_gb": 1.93,
+    "repair_per_gb": 9.6,
+    "local_requests_pct": 100.0,
+    "otari_usage": {
+      "requests": 12,
+      "errors": 0,
+      "prompt_tokens": 17577,
+      "completion_tokens": 6483,
+      "avg_gateway_latency_ms": 15008,
+      "cost_usd": 0.0
+    },
+    "stages": [
+      {
+        "name": "clean",
+        "model": "qwen2.5:3b",
+        "requests": 6,
+        "rows": 58,
+        "seconds": 80.1,
+        "unparsed": 3,
+        "failed_requests": 0,
+        "local_requests": 6,
+        "prompt_tokens": 9217,
+        "completion_tokens": 3257,
+        "token_share_pct": 51.8,
+        "time_share_pct": 44.4,
+        "provider_requests": {
+          "ollama": 6
+        }
+      },
+      {
+        "name": "check",
+        "model": "qwen2.5:3b",
+        "requests": 6,
+        "rows": 58,
+        "seconds": 100.2,
+        "unparsed": 7,
+        "failed_requests": 0,
+        "local_requests": 6,
+        "prompt_tokens": 8360,
+        "completion_tokens": 3226,
+        "token_share_pct": 48.2,
+        "time_share_pct": 55.6,
+        "provider_requests": {
+          "ollama": 6
+        }
+      }
+    ]
+  },
+  "team": {
+    "name": "merchant-ledger",
+    "file": "team.yml",
+    "sha256": "1a6c36535ce4",
+    "models": [
+      "qwen2.5:3b"
+    ],
+    "repair_pct": 29.6,
+    "problems": 81,
+    "fixed": 32,
+    "broken": 8,
+    "accuracy_pct": 72.2,
+    "per_column_repair_pct": {
+      "date": 60.0,
+      "vendor": 5.9,
+      "amount": 38.5,
+      "category": 39.3,
+      "note": 100.0
+    },
+    "dup_kept": 5,
+    "dropped": 0,
+    "junk_kept": 1,
+    "rows_out": 56,
+    "seconds": 123.7,
+    "requests": 15,
+    "unparsed_rows": 12,
+    "failed_requests": 0,
+    "refused_drops": 0,
+    "weights_gb": 1.93,
+    "repair_per_gb": 15.3,
+    "local_requests_pct": 100.0,
+    "otari_usage": {
+      "requests": 15,
+      "errors": 0,
+      "prompt_tokens": 18889,
+      "completion_tokens": 2745,
+      "avg_gateway_latency_ms": 8151,
+      "cost_usd": 0.0
+    },
+    "stages": [
+      {
+        "name": "normalize",
+        "model": "qwen2.5:3b",
+        "requests": 15,
+        "rows": 58,
+        "seconds": 123.7,
+        "unparsed": 12,
+        "failed_requests": 0,
+        "local_requests": 15,
+        "prompt_tokens": 18889,
+        "completion_tokens": 2745,
+        "token_share_pct": 100.0,
+        "time_share_pct": 100.0,
+        "provider_requests": {
+          "ollama": 15
+        }
+      }
+    ]
+  },
+  "result": {
+    "delta_points": 11.1,
+    "winner": "merchant-ledger"
+  }
+}
