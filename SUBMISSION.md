@@ -87,6 +87,8 @@ Merchant Ledger gives four transactions at a time to one local Qwen 2.5 3B model
 
 The first version broke 43 clean cells on seed 12345 and finished at 0.0% net repair. In the same stage, I added the starter kit’s example rows, distinguished title-case shop names from lowercase categories, and made preservation of nonempty notes explicit. On the same input the revised team broke 8 clean cells and fixed 32 of 81 problems. Stock fixed 40 but broke 25. The revised team won on net repair while leaving five duplicates in the file.
 
+On a second seed (271828), the same team left every clean cell intact and fixed 42 of 93 problems. Stock fixed 57 and broke 7, so it won 53.8% to 45.2%. Across both seeds the single pass caused fewer regressions, but on the second it missed too many repairs to win. Both cards passed the official integrity check.
+
 ## Otari feedback
 
 **Where did setup slow down?** On this M4 Mac the Docker and Ollama commands pointed to apps that had already been removed. Checking that both commands could reach their daemons would have caught that before the first run. The first run also had to fetch the VM image, the gateway and 1.93 GB of model weights.
